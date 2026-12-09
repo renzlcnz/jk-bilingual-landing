@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, sans-serif;
+  }
+
+  .font-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+}
+
+/* Subtle Japanese Seigaiha / Geometric Lattice Overlay */
+.bg-jp-pattern {
+  background-image: radial-gradient(rgba(244, 63, 94, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.bg-washi-grid {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
