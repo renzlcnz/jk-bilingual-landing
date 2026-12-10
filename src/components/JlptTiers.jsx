@@ -8,7 +8,7 @@ export default function JlptTiers() {
   return (
     <section id="jlpt-tiers" className="border-y border-slate-200/80 bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="reveal mx-auto max-w-3xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-widest text-rose-600">
             JLPT N5 – N1 Career Tier Mapping
           </p>
@@ -21,7 +21,7 @@ export default function JlptTiers() {
         </div>
 
         {/* Interactive Stepper Tabs */}
-        <div className="mx-auto mt-10 max-w-3xl">
+        <div className="reveal mx-auto mt-10 max-w-3xl" style={{ '--reveal-delay': '100ms' }}>
           <div
             className="grid grid-cols-5 gap-2 rounded-2xl border border-slate-200 bg-slate-100/80 p-1.5"
             role="tablist"
@@ -36,9 +36,9 @@ export default function JlptTiers() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedLevel(tier.level)}
-                  className={`rounded-xl py-3 text-sm font-extrabold transition sm:text-base ${
+                  className={`rounded-xl py-3 text-sm font-extrabold transition-all duration-200 active:scale-95 sm:text-base ${
                     isSelected
-                      ? 'bg-rose-600 text-white shadow-md shadow-rose-600/20'
+                      ? 'scale-[1.02] bg-rose-600 text-white shadow-md shadow-rose-600/20'
                       : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'
                   }`}
                 >
@@ -56,15 +56,18 @@ export default function JlptTiers() {
             </div>
             <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-rose-700 transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-rose-700 transition-all duration-500 ease-out"
                 style={{ width: `${activeTier.progress}%` }}
               />
             </div>
           </div>
         </div>
 
-        {/* Tier Showcase Card */}
-        <div className="mt-8 rounded-3xl border border-slate-200 bg-[#FAF9F6] p-6 shadow-sm sm:p-10">
+        {/* Tier Showcase Card (Smooth crossfade/slide on tier switch) */}
+        <div
+          key={activeTier.level}
+          className="animate-panel-swap mt-8 rounded-3xl border border-slate-200 bg-[#FAF9F6] p-6 shadow-sm sm:p-10"
+        >
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3">
@@ -92,7 +95,7 @@ export default function JlptTiers() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-rose-200/80 bg-white p-6 shadow-sm lg:col-span-5">
+            <div className="rounded-2xl border border-rose-200/80 bg-white p-6 shadow-sm transition duration-300 hover:shadow-md lg:col-span-5">
               <p className="text-xs font-extrabold uppercase tracking-wider text-rose-600">
                 Typical Monthly Compensation
               </p>
@@ -118,9 +121,12 @@ export default function JlptTiers() {
                 href={REGISTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 block w-full rounded-xl bg-rose-600 px-5 py-3.5 text-center text-sm font-extrabold text-white shadow-md shadow-rose-600/20 transition hover:bg-rose-700"
+                className="btn-shine group mt-6 block w-full rounded-xl bg-rose-600 px-5 py-3.5 text-center text-sm font-extrabold text-white shadow-md shadow-rose-600/20 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-700 active:scale-98"
               >
-                Apply for JLPT {activeTier.level} Openings →
+                Apply for JLPT {activeTier.level} Openings
+                <span className="ml-1.5 inline-block transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
               </a>
             </div>
           </div>
