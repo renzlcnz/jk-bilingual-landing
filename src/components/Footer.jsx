@@ -2,28 +2,39 @@ import { NAV_LINKS, REGISTER_URL } from '../constants/landingData';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 text-slate-400">
+    <footer className="border-t border-white/10 bg-[#080B14] text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-12">
-          {/* Company Overview */}
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-600 font-extrabold text-white">
-                JK
+        <div className="grid gap-8 md:grid-cols-3">
+          {/* Brand */}
+          <div>
+            <div className="flex items-center gap-3 text-white">
+              <span className="inline-flex items-center justify-center rounded-xl bg-white px-3 py-1.5 shadow-sm">
+                <img
+                  src="/jk-logo.svg"
+                  alt="J-K Network Services"
+                  className="h-9 w-auto object-contain"
+                />
+              </span>
+              <div>
+                <span className="block text-base font-extrabold tracking-tight">
+                  J-K Network Services
+                </span>
+                <span className="block text-xs text-slate-400">
+                  Bilingual Job Portal
+                </span>
               </div>
-              <span className="text-lg font-extrabold text-white">J-K Network Services</span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-slate-400">
               A premier multilingual recruitment firm in the Philippines connecting Japanese, Mandarin, Korean, and European language speakers with over 700 multinational partner companies—always free for job seekers.
             </p>
           </div>
 
           {/* Quick Navigation */}
-          <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-white">
               Quick Links
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            </p>
+            <ul className="mt-3 space-y-2 text-xs">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="transition hover:text-white">
@@ -34,28 +45,27 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Official Channels */}
-          <div className="md:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+          {/* Portal CTA */}
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-wider text-white">
               Official Applicant Portal
-            </h3>
-            <p className="mt-4 text-sm text-slate-400">
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
               Create your profile on Bilingual Job to unlock exclusive job matches and free career consultation.
             </p>
             <a
               href={REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center rounded-lg bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500"
+              className="mt-4 inline-flex items-center rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-rose-500"
             >
               Applicant Registration Portal →
             </a>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} J-K Network Services • Bilingual Job Portal. All rights reserved.</p>
-          <p>Metro Manila, Philippines</p>
+        <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-500">
+          © {new Date().getFullYear()} J-K Network Services • Bilingual Job Landing Page. All rights reserved.
         </div>
       </div>
     </footer>
